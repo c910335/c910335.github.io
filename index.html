@@ -1,49 +1,536 @@
-<!Doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tatsujin Moe</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
-    <style>
-      body {
-        display: flex;
-        min-height: 100vh;
-        flex-direction: column;
-      }
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8f7">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f14">
+    <script>
+      try {
+        var s = localStorage.getItem("color-scheme");
+        if (s === "light" || s === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+          var c = s === "dark" ? "#0b0f14" : "#f6f8f7";
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = c;
+          });
+        }
+      } catch (e) {}
+    </script>
+    <title>Tatsujin Chin — tatsujin.moe</title>
+    <meta
+      name="description"
+      content="Personal homepage of Tatsujin Chin (達人, @c910335) — a software developer from Taiwan building open-source Crystal/Ruby/Python/JavaScript tools, Discord bots, 3D browser games, and interactive maps."
+    >
+    <link rel="canonical" href="https://tatsujin.moe/">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="apple-touch-icon" href="./assets/avatar.png">
 
-      main {
-        flex: 1 0 auto;
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tatsujin.moe/">
+    <meta property="og:site_name" content="Tatsujin Moe">
+    <meta property="og:title" content="Tatsujin Chin — tatsujin.moe">
+    <meta
+      property="og:description"
+      content="Personal homepage of Tatsujin Chin (@c910335) — featuring Games Archive, Taiwan Meme Map, and social profiles."
+    >
+    <meta property="og:image" content="https://tatsujin.moe/assets/og-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tatsujin Chin — tatsujin.moe personal website card">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tatsujin Chin — tatsujin.moe">
+    <meta
+      name="twitter:description"
+      content="Software developer from Taiwan (達人 / @c910335) — open-source Crystal & Python tools, 3D browser games, Taiwan Meme Map, and more."
+    >
+    <meta name="twitter:image" content="https://tatsujin.moe/assets/og-card.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tatsujin Chin",
+        "alternateName": "c910335",
+        "url": "https://tatsujin.moe/",
+        "image": "https://tatsujin.moe/assets/avatar.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "TW"
+        },
+        "sameAs": [
+          "https://github.com/c910335",
+          "https://www.plurk.com/c910335",
+          "https://www.instagram.com/c910335/",
+          "https://www.threads.com/@c910335",
+          "https://marshmallow-qa.com/pfgcruefiq1wl1v"
+        ]
       }
-    </style>
+    </script>
+
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./main.js"></script>
   </head>
-  <body>
-    <nav>
-      <div class="nav-wrapper">
-        <a href="#" class="brand-logo center">Tatsujin Moe</a>
-      </div>
-    </nav>
-    <main>
-      <div class="container">
-        <div class="card horizontal">
-          <div class="card-image">
-            <img src="https://s.gravatar.com/avatar/b65c36fa23f1a5ca3e1d72059275d381?s=160">
-          </div>
-          <div class="card-stacked">
-            <div class="card-content">
-              <p>Hello, I'm Tatsujin Chin.</p>
-              <p>My GitHub: <a href="https://github.com/c910335">https://github.com/c910335</a></p>
-            </div>
-          </div>
+  <body id="top">
+    <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Tatsujin Moe home" data-i18n-aria-label="brandAria">
+          <svg class="brand-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="currentColor" fill-opacity="0.1"/>
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2.5"/>
+            <path d="M18 22h28v6H35v20h-6V28H18z" fill="currentColor"/>
+            <rect x="40" y="42" width="6" height="6" rx="1.5" fill="var(--accent)"/>
+          </svg>
+          <span class="brand-name">tatsujin.moe</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation" data-i18n-aria-label="navAria">
+          <ul>
+            <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+            <li><a href="#links" data-i18n="navLinks">Social</a></li>
+            <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="icon-btn lang-btn"
+            aria-label="Language: English — switch to Traditional Chinese"
+          >
+            <span class="lang-label" id="lang-label">English</span>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn theme-btn"
+          >
+            <span class="theme-option theme-option--to-dark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+              </svg>
+              <span class="sr-only" data-i18n="themeToDark">Switch to dark theme</span>
+            </span>
+            <span class="theme-option theme-option--to-light">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span class="sr-only" data-i18n="themeToLight">Switch to light theme</span>
+            </span>
+          </button>
         </div>
       </div>
+    </header>
+
+    <main id="main" class="container">
+      <!-- Hero / Bio -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-avatar-wrap">
+          <picture>
+            <source srcset="./assets/avatar.webp" type="image/webp">
+            <img
+              class="hero-avatar"
+              src="./assets/avatar.png"
+              alt="Tatsujin Chin's pixel-art avatar"
+              data-i18n-alt="avatarAlt"
+              width="128"
+              height="128"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </picture>
+        </div>
+
+        <div class="hero-body">
+          <p class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="heroLocation">Taiwan</span>
+            <span aria-hidden="true">·</span>
+            <span class="mono">@c910335</span>
+          </p>
+          <h1 id="hero-title" class="hero-title">Tatsujin Chin</h1>
+          <div class="hero-bio-group">
+            <p class="hero-bio" data-i18n="heroBioLead">
+              Good morning, I'm Tatsujin (達人) — a polyglot software developer from Taiwan with a fondness for algorithms, open-source tooling, and playful side projects.
+            </p>
+            <p class="hero-bio hero-bio--secondary">
+              <span data-i18n="heroBioDetailBefore">Over the years I've worked with Crystal, Ruby, Python, and JavaScript to build Chrome extensions, Discord/Telegram bots, and side projects like </span><a class="inline-link" href="https://store.asacoco.moe" target="_blank" rel="noopener noreferrer">AsaCoco-Store</a><span data-i18n="heroBioDetailAfter">; lately I've been tinkering with AI-assisted 3D browser games and interactive Taiwanese meme maps.</span>
+            </p>
+          </div>
+          <ul class="hero-topics" aria-label="Areas of interest" data-i18n-aria-label="heroTopicsAria">
+            <li>Crystal</li>
+            <li>Ruby</li>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li data-i18n="heroTopicGames">3D Web Games</li>
+            <li data-i18n="heroTopicMaps">Interactive Maps</li>
+            <li data-i18n="heroTopicBots">Bots</li>
+            <li data-i18n="heroTopicExtensions">Chrome Extensions</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#projects" data-i18n="heroCtaProjects">View Projects</a>
+            <a
+              class="btn btn--secondary"
+              href="https://github.com/c910335"
+              target="_blank"
+              rel="noopener noreferrer me"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a class="btn btn--ghost" href="#contact" data-i18n="heroCtaContact">Get in Touch</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Projects -->
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker mono" data-i18n="projectsKicker">Featured Work</p>
+            <h2 id="projects-heading" class="section-title" data-i18n="projectsTitle">Recent Projects</h2>
+          </div>
+          <a
+            class="section-link"
+            href="https://github.com/c910335?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="projectsAllRepos">All repositories</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <picture>
+              <source
+                srcset="./assets/project-games-en.webp"
+                data-i18n-srcset="projGamesWebp"
+                type="image/webp"
+              >
+              <img
+                src="./assets/project-games-en.jpg"
+                data-i18n-src="projGamesJpg"
+                alt="Preview of Games Archive showing Ember Knight 3D boss battle"
+                data-i18n-alt="projGamesAlt"
+                width="800"
+                height="420"
+                decoding="async"
+              >
+            </picture>
+            <header>
+              <ul class="tag-list" aria-label="Project technologies" data-i18n-aria-label="tagsAria">
+                <li data-i18n="tagGames1">3D Web Games</li>
+                <li>Three.js</li>
+                <li data-i18n="tagGames3">Gamepad &amp; Touch</li>
+              </ul>
+              <h3>
+                <a
+                  class="card-link"
+                  href="https://tatsujin.moe/games/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="projGamesTitle">Games Archive</span>
+                  <span class="card-subtitle" data-i18n="projGamesSubtitle">網頁遊戲倉庫</span>
+                </a>
+              </h3>
+            </header>
+            <p data-i18n="projGamesDesc">
+              Instant-play original 3D browser games supporting keyboard, mouse, gamepad, and mobile touch — featuring the Soulslike boss-rush action game Ember Knight and miniature city folding puzzle Cityseam.
+            </p>
+            <footer>
+              <span class="card-cta" aria-hidden="true">
+                <span data-i18n="projGamesCta">Play in Browser</span> →
+              </span>
+              <a
+                class="card-secondary-link"
+                href="https://github.com/c910335/games"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="viewSource">Source</span>
+                <span class="sr-only" data-i18n="sourceGamesSr"> for Games Archive</span>
+              </a>
+            </footer>
+          </article>
+
+          <article class="project-card">
+            <picture>
+              <source srcset="./assets/project-meme-map.webp" type="image/webp">
+              <img
+                src="./assets/project-meme-map.jpg"
+                alt="Preview of Taiwan Meme Map showing interactive dark map pins across Taiwan"
+                data-i18n-alt="projMemeAlt"
+                width="800"
+                height="420"
+                decoding="async"
+              >
+            </picture>
+            <header>
+              <ul class="tag-list" aria-label="Project technologies" data-i18n-aria-label="tagsAria">
+                <li data-i18n="tagMeme1">Interactive Map</li>
+                <li>TypeScript</li>
+                <li>Leaflet</li>
+              </ul>
+              <h3>
+                <a
+                  class="card-link"
+                  href="https://tatsujin.moe/meme-map/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="projMemeTitle">Taiwan Meme Map</span>
+                  <span class="card-subtitle" data-i18n="projMemeSubtitle">台灣迷因地圖</span>
+                </a>
+              </h3>
+            </header>
+            <p data-i18n="projMemeDesc">
+              An interactive pilgrimage map cataloging verified real-world locations of iconic Taiwanese internet memes — complete with classic quotes, background lore, and one-tap Google Maps navigation.
+            </p>
+            <footer>
+              <span class="card-cta" aria-hidden="true">
+                <span data-i18n="projMemeCta">Explore Map</span> →
+              </span>
+              <a
+                class="card-secondary-link"
+                href="https://github.com/c910335/meme-map"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="viewSource">Source</span>
+                <span class="sr-only" data-i18n="sourceMemeSr"> for Taiwan Meme Map</span>
+              </a>
+            </footer>
+          </article>
+
+          <article class="project-card">
+            <picture>
+              <source srcset="./assets/project-ptt-auto-login.webp" type="image/webp">
+              <img
+                src="./assets/project-ptt-auto-login.jpg"
+                alt="Screenshot of PTT Auto Login Chrome extension popup over PTT BBS"
+                data-i18n-alt="projPttAlt"
+                width="800"
+                height="420"
+                decoding="async"
+              >
+            </picture>
+            <header>
+              <ul class="tag-list" aria-label="Project technologies" data-i18n-aria-label="tagsAria">
+                <li data-i18n="tagPtt1">Chrome</li>
+                <li>Manifest V3</li>
+                <li data-i18n="tagPtt3">Credential API</li>
+              </ul>
+              <h3>
+                <a
+                  class="card-link"
+                  href="https://chromewebstore.google.com/detail/ptt-auto-login/ghaajmaenailmmipaomfgoaemccfadfj"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="projPttTitle">PTT Auto Login</span>
+                  <span class="card-subtitle" data-i18n="projPttSubtitle">PTT 自動登入</span>
+                </a>
+              </h3>
+            </header>
+            <p data-i18n="projPttDesc">
+              A Chrome extension automating login for PTT (term.ptt.cc) via Chrome's native Credential Management API — zero custom storage, managed right in Chrome Password Manager.
+            </p>
+            <footer>
+              <span class="card-cta" aria-hidden="true">
+                <span data-i18n="projPttCta">Install Extension</span> →
+              </span>
+              <a
+                class="card-secondary-link"
+                href="https://github.com/c910335/ptt-chrome-auto-login"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="viewSource">Source</span>
+                <span class="sr-only" data-i18n="sourcePttSr"> for PTT Auto Login</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Social Profiles -->
+      <section id="links" class="section" aria-labelledby="links-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker mono" data-i18n="linksKicker">Elsewhere</p>
+            <h2 id="links-heading" class="section-title" data-i18n="linksTitle">Find Me Online</h2>
+          </div>
+        </div>
+
+        <ul class="social-grid">
+          <li>
+            <a
+              class="social-card"
+              href="https://github.com/c910335"
+              target="_blank"
+              rel="noopener noreferrer me"
+            >
+              <span class="social-icon social-icon--github" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+              </span>
+              <span class="social-meta">
+                <span class="social-name">GitHub</span>
+                <span class="social-handle mono">c910335</span>
+                <span class="social-desc" data-i18n="socialGithubDesc">Code, side projects &amp; open source</span>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              class="social-card"
+              href="https://www.plurk.com/c910335"
+              target="_blank"
+              rel="noopener noreferrer me"
+            >
+              <span class="social-icon social-icon--plurk" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M5 3.5h8.2c3.55 0 5.8 2.05 5.8 5.35 0 3.35-2.25 5.45-5.8 5.45H9.4V20.5H5V3.5Zm4.4 3.55v3.7h3.35c1.25 0 1.95-.65 1.95-1.85s-.7-1.85-1.95-1.85H9.4Z"/>
+                </svg>
+              </span>
+              <span class="social-meta">
+                <span class="social-name">Plurk</span>
+                <span class="social-handle mono">@c910335</span>
+                <span class="social-desc" data-i18n="socialPlurkDesc">Daily updates &amp; casual chatter</span>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              class="social-card"
+              href="https://www.instagram.com/c910335/"
+              target="_blank"
+              rel="noopener noreferrer me"
+            >
+              <span class="social-icon social-icon--instagram" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+                  <circle cx="12" cy="12" r="4.2"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="social-meta">
+                <span class="social-name">Instagram</span>
+                <span class="social-handle mono">@c910335</span>
+                <span class="social-desc" data-i18n="socialIgDesc">Photos &amp; visual snapshots</span>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              class="social-card"
+              href="https://www.threads.com/@c910335"
+              target="_blank"
+              rel="noopener noreferrer me"
+            >
+              <span class="social-icon social-icon--threads" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19.25 11.4c-.15-4.35-2.95-7.4-7.15-7.4-4.55 0-7.6 3.25-7.6 8s3.05 8 7.8 8c2.65 0 4.85-.85 6.35-2.3"/>
+                  <path d="M15.1 12.15c0 2.1-1.3 3.45-3.15 3.45-1.55 0-2.6-.95-2.6-2.25 0-1.45 1.15-2.35 3.05-2.35 1.05 0 2 .2 2.7.55 0-2.1-.9-3.25-2.8-3.25-1.25 0-2.2.45-2.8 1.2"/>
+                  <path d="M15.1 11.55c2.25.55 3.7 1.8 3.7 3.7 0 2.5-2.1 4.75-6.5 4.75"/>
+                </svg>
+              </span>
+              <span class="social-meta">
+                <span class="social-name">Threads</span>
+                <span class="social-handle mono">@c910335</span>
+                <span class="social-desc" data-i18n="socialThreadsDesc">Short posts &amp; conversations</span>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section" aria-labelledby="contact-heading">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <p class="section-kicker mono" data-i18n="contactKicker">Contact</p>
+            <h2 id="contact-heading" class="section-title" data-i18n="contactTitle">Say Hello</h2>
+            <p class="contact-text" data-i18n="contactDesc">
+              Have a question about one of my projects or just want to connect? Drop an email or send an anonymous question via Marshmallow.
+            </p>
+          </div>
+
+          <div class="contact-actions" data-email-user="c910335" data-email-domain="gmail.com">
+            <div class="contact-buttons">
+              <button type="button" id="copy-email-btn" class="btn btn--primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copy-email-label" data-i18n="contactCopy">Copy Email</span>
+              </button>
+
+              <a id="email-link" class="btn btn--secondary" href="#contact">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <span id="email-display" class="mono">c910335 [at] gmail.com</span>
+              </a>
+
+              <a
+                id="marshmallow-link"
+                class="btn btn--secondary"
+                href="https://marshmallow-qa.com/pfgcruefiq1wl1v?hl=en"
+                data-i18n-href="marshmallowHref"
+                target="_blank"
+                rel="noopener noreferrer me"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 8.5C5 6 8.1 4 12 4s7 2 7 4.5v7C19 18 15.9 20 12 20s-7-2-7-4.5v-7Z"/>
+                  <path d="M5 8.5C5 11 8.1 13 12 13s7-2 7-4.5"/>
+                </svg>
+                <span data-i18n="contactMarshmallow">Marshmallow</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer class="page-footer">
-      <div class="container">
-        <div class="row">
-          Copyright © 2018 Tatsujin Chin
-          <a class="grey-text text-lighten-4 right" href="mailto:c910335@gmail.com">Email</a>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          © 2018–<span id="copyright-year">2026</span> Tatsujin Chin
+        </p>
+        <div class="footer-links">
+          <a href="https://tatsujin.moe/games/" target="_blank" rel="noopener noreferrer" data-i18n="footerGames">Games</a>
+          <a href="https://tatsujin.moe/meme-map/" target="_blank" rel="noopener noreferrer" data-i18n="footerMemeMap">Meme Map</a>
+          <a href="https://chromewebstore.google.com/detail/ptt-auto-login/ghaajmaenailmmipaomfgoaemccfadfj" target="_blank" rel="noopener noreferrer" data-i18n="footerPtt">PTT Auto Login</a>
+          <a href="#top" data-i18n="backToTop">Back to top ↑</a>
         </div>
       </div>
     </footer>

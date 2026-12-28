@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8f7">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f14">
+    <script>
+      try {
+        var s = localStorage.getItem("color-scheme");
+        if (s === "light" || s === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+          var c = s === "dark" ? "#0b0f14" : "#f6f8f7";
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = c;
+          });
+        }
+      } catch (e) {}
+    </script>
+    <title>404 — Page Not Found | tatsujin.moe</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body data-page="404">
+    <main class="container">
+      <section class="not-found" aria-labelledby="not-found-title">
+        <p class="not-found-code mono">404</p>
+        <h1 id="not-found-title" data-i18n="notFoundTitle">Page Not Found</h1>
+        <p class="not-found-desc" data-i18n="notFoundDesc">
+          The page you are looking for doesn't exist or may have moved. Head back home or jump straight into one of the projects below.
+        </p>
+        <div class="not-found-actions">
+          <a class="btn btn--primary" href="/" data-i18n="notFoundHome">Back to Home</a>
+          <a class="btn btn--secondary" href="https://tatsujin.moe/games/" data-i18n="projGamesTitle">Games Archive</a>
+          <a class="btn btn--secondary" href="https://tatsujin.moe/meme-map/" data-i18n="projMemeTitle">Taiwan Meme Map</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
