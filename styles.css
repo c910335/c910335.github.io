@@ -157,7 +157,6 @@
     --warm-glow: light-dark(var(--warm-glow-light), var(--warm-glow-dark));
     --dot: light-dark(var(--dot-light), var(--dot-dark));
     --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
-    --shadow: light-dark(var(--shadow-light), var(--shadow-dark));
     --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
     --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
   }
@@ -503,6 +502,29 @@ main {
   color: var(--accent-hover);
 }
 
+.inline-link cite {
+  font-style: normal;
+}
+
+.hero-paper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.hero-paper-icon {
+  flex-shrink: 0;
+  margin-block-start: 0.25rem;
+  color: var(--accent);
+}
+
+.hero-paper-venue {
+  color: var(--text-muted);
+}
+
 .hero-topics {
   display: flex;
   flex-wrap: wrap;
@@ -695,6 +717,10 @@ main {
     block-size: 100%;
     aspect-ratio: auto;
     object-position: center top;
+  }
+
+  .project-card:first-of-type > picture > img {
+    object-position: left top;
   }
 
   .project-card:last-of-type > picture > img {

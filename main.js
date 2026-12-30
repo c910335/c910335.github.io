@@ -30,6 +30,11 @@ function getStoredScheme() {
   }
 }
 
+function getAppliedScheme() {
+  const val = metaColorScheme?.content;
+  return val === "light" || val === "dark" ? val : null;
+}
+
 function applyScheme(scheme) {
   const isOverride = scheme === "light" || scheme === "dark";
   if (metaColorScheme) {
@@ -44,21 +49,21 @@ function applyScheme(scheme) {
 }
 
 function toggleColorScheme() {
-  const rendered = getStoredScheme() ?? getSystemScheme();
+  const rendered = getStoredScheme() ?? getAppliedScheme() ?? getSystemScheme();
   const target = rendered === "dark" ? "light" : "dark";
   const system = getSystemScheme();
+  const nextOverride = target === system ? null : target;
 
   try {
-    if (target === system) {
+    if (nextOverride === null) {
       localStorage.removeItem(COLOR_SCHEME_KEY);
-      applyScheme(null);
     } else {
-      localStorage.setItem(COLOR_SCHEME_KEY, target);
-      applyScheme(target);
+      localStorage.setItem(COLOR_SCHEME_KEY, nextOverride);
     }
   } catch {
-    applyScheme(target);
+    // Ignore storage errors; still apply theme for the current session
   }
+  applyScheme(nextOverride);
 }
 
 const themeToggleBtn = document.getElementById("theme-toggle");
@@ -67,9 +72,10 @@ if (themeToggleBtn) {
 }
 
 window.addEventListener("storage", (event) => {
-  if (event.key === COLOR_SCHEME_KEY) {
+  if (event.key === null || event.key === COLOR_SCHEME_KEY) {
     applyScheme(getStoredScheme());
-  } else if (event.key === LANG_KEY) {
+  }
+  if (event.key === null || event.key === LANG_KEY) {
     applyLanguage(getPreferredLang());
   }
 });
@@ -101,12 +107,14 @@ const TRANSLATIONS = {
     themeToLight: "Switch to light theme",
     heroLocation: "Taiwan",
     heroBioLead:
-      "Good morning, I'm Tatsujin (達人) — a polyglot software developer from Taiwan with a fondness for algorithms, open-source tooling, and playful side projects.",
+      "Good morning, I'm Tatsujin (達人) — a polyglot software developer from Taiwan with a fondness for algorithms, computational complexity theory, open-source tooling, and playful side projects.",
     heroBioDetailBefore:
       "Over the years I've worked with Crystal, Ruby, Python, and JavaScript to build Chrome extensions, Discord/Telegram bots, and side projects like ",
     heroBioDetailAfter:
       "; lately I've been tinkering with AI-assisted 3D browser games and interactive Taiwanese meme maps.",
+    heroPaperLabel: "Published paper: ",
     heroTopicsAria: "Areas of interest",
+    heroTopicComplexity: "Complexity Theory",
     heroTopicGames: "3D Web Games",
     heroTopicMaps: "Interactive Maps",
     heroTopicBots: "Bots",
@@ -186,12 +194,14 @@ const TRANSLATIONS = {
     themeToLight: "切換至淺色模式",
     heroLocation: "台灣",
     heroBioLead:
-      "早安，我是達人（Tatsujin）——來自台灣的軟體開發者，喜歡演算法、開源工具，以及各種有趣好玩的 side projects。",
+      "早安，我是達人（Tatsujin）——來自台灣的軟體開發者，喜歡演算法、計算複雜度理論、開源工具，以及各種有趣好玩的 side projects。",
     heroBioDetailBefore:
       "過去在 Crystal、Ruby、Python 與 JavaScript 之間遊走，做過 PTT 瀏覽器擴充功能、Discord／Telegram 通知機器人，以及 ",
     heroBioDetailAfter:
       " 等 side projects；近期則熱衷於製作 AI 協作的 3D 網頁小遊戲與台灣迷因地圖。",
+    heroPaperLabel: "發表論文：",
     heroTopicsAria: "專長與興趣",
+    heroTopicComplexity: "計算複雜度理論",
     heroTopicGames: "3D 網頁遊戲",
     heroTopicMaps: "互動地圖",
     heroTopicBots: "Bot",
@@ -271,12 +281,14 @@ const TRANSLATIONS = {
     themeToLight: "ライトテーマに切替",
     heroLocation: "台湾",
     heroBioLead:
-      "おはようございます、台湾出身のソフトウェア開発者・達人（Tatsujin）です。アルゴリズムや OSS ツール、遊び心のある個人開発が好きです。",
+      "おはようございます、台湾出身のソフトウェア開発者・達人（Tatsujin）です。アルゴリズムや計算複雑性理論、OSS ツール、遊び心のある個人開発が好きです。",
     heroBioDetailBefore:
       "これまで Crystal、Ruby、Python、JavaScript で Chrome 拡張や Discord／Telegram ボット、",
     heroBioDetailAfter:
       " などの個人制作を手がけてきました。最近は AI を活用した 3D ブラウザゲームや台湾ミームマップづくりを楽しんでいます。",
+    heroPaperLabel: "論文：",
     heroTopicsAria: "得意分野・関心領域",
+    heroTopicComplexity: "計算複雑性理論",
     heroTopicGames: "3D Web ゲーム",
     heroTopicMaps: "インタラクティブ地図",
     heroTopicBots: "Bot",
@@ -337,6 +349,18 @@ const TRANSLATIONS = {
 };
 
 let currentLang = "en";
+const copyStatus = document.getElementById("copy-status");
+let clearStatusTimer = null;
+
+function clearCopyStatus() {
+  if (clearStatusTimer) {
+    clearTimeout(clearStatusTimer);
+    clearStatusTimer = null;
+  }
+  if (copyStatus) {
+    copyStatus.textContent = "";
+  }
+}
 
 function getPreferredLang() {
   try {
@@ -405,6 +429,7 @@ function applyLanguage(lang) {
   const langLabel = document.getElementById("lang-label");
   if (langLabel) langLabel.textContent = dict.langToggleText;
   if (langBtn) langBtn.setAttribute("aria-label", dict.langToggleAria);
+  clearCopyStatus();
 }
 
 const langToggleBtn = document.getElementById("lang-toggle");
@@ -431,7 +456,6 @@ const contactActions = document.querySelector(".contact-actions");
 const emailLink = document.getElementById("email-link");
 const emailDisplay = document.getElementById("email-display");
 const copyBtn = document.getElementById("copy-email-btn");
-const copyStatus = document.getElementById("copy-status");
 
 if (contactActions && emailLink && emailDisplay) {
   const user = contactActions.dataset.emailUser;
@@ -442,11 +466,8 @@ if (contactActions && emailLink && emailDisplay) {
     emailLink.href = `mailto:${address}`;
     emailDisplay.textContent = address;
 
-    let clearStatusTimer = null;
-
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
-        const dict = TRANSLATIONS[currentLang] ?? TRANSLATIONS.en;
         let ok = false;
 
         if (navigator.clipboard && window.isSecureContext) {
@@ -475,10 +496,12 @@ if (contactActions && emailLink && emailDisplay) {
         }
 
         if (copyStatus) {
+          const dict = TRANSLATIONS[currentLang] ?? TRANSLATIONS.en;
           copyStatus.textContent = ok ? dict.contactCopied : dict.contactCopyFailed;
           if (clearStatusTimer) clearTimeout(clearStatusTimer);
           clearStatusTimer = setTimeout(() => {
             copyStatus.textContent = "";
+            clearStatusTimer = null;
           }, 3500);
         }
       });
