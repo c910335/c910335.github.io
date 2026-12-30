@@ -1018,6 +1018,13 @@ main {
   color: var(--text-muted);
 }
 
+.contact-note {
+  margin: 0.5rem 0 0;
+  max-inline-size: 48ch;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
 .contact-actions {
   display: flex;
   flex-direction: column;
